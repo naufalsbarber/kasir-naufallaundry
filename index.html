@@ -981,6 +981,11 @@ const state = {
 };
 
 const ph = (n, fill) => `<svg class="ph" aria-hidden="true"><use href="#ph-${n}${fill ? '-fill' : ''}"/></svg>`;
+// Foto layanan: Unsplash (lisensi Unsplash gratis, bukan Unsplash+). Kalau gagal muat, ikon Phosphor di bawahnya yang tampil.
+const SVC_PHOTO = { paket_komplit: '1639298108944-76a403a7c38d', setrika_saja: '1489274495757-95c7c837b101', selimut: '1515451078722-6236ea8186d4', sepatu: '1676379827610-c380c52db0c6', jas: '1592343516109-362f7bd871aa' };
+const svcIcon = id => SVC_PHOTO[id]
+  ? `<span class="svc-thumb">${ph(SVC_IC[id] || 'tag')}<img src="https://images.unsplash.com/photo-${SVC_PHOTO[id]}?fm=jpg&q=70&w=160&h=160&fit=crop&auto=format" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`
+  : ph(SVC_IC[id] || 'tag');
 const SVC_IC = { paket_komplit: 'washing-machine', cuci_kering: 'wind', setrika_saja: 'shirt-folded', mukena: 'mosque', sejadah: 'star-and-crescent', handuk: 'towel', gorden: 'rows', dress_gaun: 'dress', jaket_panjang: 'coat-hanger', jaket_pendek: 'hoodie', tas: 'handbag', bantal_guling: 'cloud', bed_cover: 'bed', sprei: 'stack-simple', selimut: 'moon', karpet: 'rug', kasur_karpet: 'squares-four', boneka: 'smiley', sepatu: 'sneaker', jas: 'graduation-cap' };
 const PAY_IC = { Tunai: 'money', QRIS: 'qr-code', Transfer: 'bank' };
 const AV_BG = ['#1a1a1a', '#2e7d4f', '#2e6f9e', '#b8562e', '#8a6d1e'];
@@ -1195,7 +1200,7 @@ const app = {
               ${KATEGORI_LAYANAN.map(k => `
                 <button type="button" class="kategori-tile tag-${k.jenisCuci} ${sel(k) ? 'in-cart' : ''}" onclick="app.openVarianPicker('${k.id}')">
                   ${sel(k) ? `<span class="tick">${ph('check-circle', true)}</span>` : ''}
-                  ${ph(SVC_IC[k.id] || 'tag')}
+                  ${svcIcon(k.id)}
                   <span class="nm">${esc(k.nama)}</span>
                   <span class="tag">${k.jenisCuci}</span>
                 </button>
@@ -4288,6 +4293,9 @@ const MASUK = (() => {
 #masuk .mn{display:block;width:100%;min-height:44px;margin:6px 0 0;border:0;background:none;color:#4a4343;font-weight:600;font-size:14px;line-height:normal;font-family:inherit;text-decoration:underline;cursor:pointer}
 #masuk .me{margin:0 0 14px;color:#a3141f;font-weight:600}#masuk .me:empty{display:none}
 #masuk :focus-visible{outline:3px solid ${C.fokus};outline-offset:2px}
+  .svc-thumb { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: #f3ecd9; }
+  .svc-thumb .ph { width: 26px; height: 26px; color: var(--gold-deep); }
+  .svc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; border-radius: inherit; }
 </style><form novalidate><img alt="" src="${C.logo()}"><h1 id="masukJ">Masuk ke ${C.nama}</h1><p>Cukup sekali di perangkat ini.</p>
 <label>Username<input id="masukU" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
 <label class="mp">Password<input id="masukP" name="password" type="password" autocomplete="current-password"><button type="button" id="masukL" aria-pressed="false">Lihat</button></label>
