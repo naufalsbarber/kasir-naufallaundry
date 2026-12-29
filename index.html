@@ -362,6 +362,9 @@
     .modal-sheet { border-radius: 16px; max-width: 520px; max-height: 88vh; overscroll-behavior: contain; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  .svc-thumb { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: #f3ecd9; }
+  .svc-thumb .ph { width: 26px; height: 26px; color: var(--gold-deep); }
+  .svc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; border-radius: inherit; }
 </style>
 </head>
 <body>
@@ -4293,9 +4296,6 @@ const MASUK = (() => {
 #masuk .mn{display:block;width:100%;min-height:44px;margin:6px 0 0;border:0;background:none;color:#4a4343;font-weight:600;font-size:14px;line-height:normal;font-family:inherit;text-decoration:underline;cursor:pointer}
 #masuk .me{margin:0 0 14px;color:#a3141f;font-weight:600}#masuk .me:empty{display:none}
 #masuk :focus-visible{outline:3px solid ${C.fokus};outline-offset:2px}
-  .svc-thumb { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: #f3ecd9; }
-  .svc-thumb .ph { width: 26px; height: 26px; color: var(--gold-deep); }
-  .svc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; border-radius: inherit; }
 </style><form novalidate><img alt="" src="${C.logo()}"><h1 id="masukJ">Masuk ke ${C.nama}</h1><p>Cukup sekali di perangkat ini.</p>
 <label>Username<input id="masukU" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
 <label class="mp">Password<input id="masukP" name="password" type="password" autocomplete="current-password"><button type="button" id="masukL" aria-pressed="false">Lihat</button></label>
