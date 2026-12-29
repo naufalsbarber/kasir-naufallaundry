@@ -1034,6 +1034,10 @@ const app = {
 
   renderTab() {
     const main = document.getElementById('mainContent');
+    // jaga fokus ketikan: render ulang membuang <input>, jadi keyboard HP tertutup tiap 1 huruf
+    const fields = () => [...main.querySelectorAll('input,textarea')];
+    const fi = fields().indexOf(document.activeElement), ae = document.activeElement;
+    const sel = fi >= 0 ? [ae.selectionStart, ae.selectionEnd] : null;
     main.innerHTML = '';
     main.dataset.tab = state.activeTab;
     if (state.activeTab === 'kasir') this.renderKasirTab(main);
@@ -1043,6 +1047,8 @@ const app = {
     else if (state.activeTab === 'pengeluaran') this.renderPengeluaranTab(main);
     else if (state.activeTab === 'laporan') this.renderLaporanTab(main);
     else if (state.activeTab === 'owner') vOwner(main);
+    const nf = fi >= 0 ? fields()[fi] : null;
+    if (nf) { nf.focus({ preventScroll: true }); try { if (sel && sel[0] != null) nf.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
   },
 
   updateKasirBadge() {
